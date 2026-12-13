@@ -30,7 +30,7 @@ export default function useShareCards() {
   }, [savedCard]);
 
   // Удаление карты
-  const delete = useCallback(() => {
+  const removeCard = useCallback(() => {
     if (!savedCard) return;
     
     try {
@@ -76,7 +76,7 @@ export default function useShareCards() {
     savedCard,
     isMenuOpen,
     save,
-    delete,
+    removeCard,
     share,
     toggleMenu,
   };
