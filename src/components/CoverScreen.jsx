@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
+import API_BASE from '../config/api';
 import '../utils/natal_graph';
 
 const CONSENT_KEY = 'grimoire_terms_accepted_v1';
@@ -13,7 +14,7 @@ export default function CoverScreen({ onOpen }) {
 
     useEffect(() => {
         window.showPlanetPopup = () => {};
-        fetch('/api/v1/cover-advice')
+        fetch(`${API_BASE}/api/v1/cover-advice`)
             .then(res => res.json())
             .then(result => {
                 if (result?.status === 'success' && result.advice) {
@@ -35,15 +36,15 @@ export default function CoverScreen({ onOpen }) {
         const rHour = String(Math.floor(Math.random() * 24)).padStart(2, '0');
         const natalTime = `${rHour}:00`;
 
-        let endpoint = '/api/v1/natal';
+        let endpoint = `${API_BASE}/api/v1/natal`;
         let requestBody = { date: natalDate, time: natalTime, gender: 'woman', lat: 55.7558, lon: 37.6173 };
 
         if (randomMode === 2) {
-            endpoint = '/api/v1/transit';
+            endpoint = `${API_BASE}/api/v1/transit`;
             const todayStr = new Date().toISOString().split('T')[0];
             requestBody = { natal_date: natalDate, natal_time: natalTime, transit_date: todayStr, gender: 'woman', lat: 55.7558, lon: 37.6173 };
         } else if (randomMode === 3) {
-            endpoint = '/api/v1/synastry';
+            endpoint = `${API_BASE}/api/v1/synastry`;
             const rYear2 = Math.floor(Math.random() * (2005 - 1975 + 1)) + 1975;
             const rMonth2 = String(Math.floor(Math.random() * 12) + 1).padStart(2, '0');
             const rDay2 = String(Math.floor(Math.random() * 28) + 1).padStart(2, '0');
@@ -143,12 +144,13 @@ export default function CoverScreen({ onOpen }) {
                         <div ref={svgContainerRef} style={{ position: 'absolute', inset: '2px', animation: 'spinCover 180s linear infinite' }} />
 
                         <div style={{
-                            position: 'relative', zIndex: 2, width: '124px', height: '124px', borderRadius: '50%',
-                            background: 'radial-gradient(circle, rgba(13, 10, 22, 0.95) 68%, rgba(13, 10, 22, 0.4) 100%)',
+                            position: 'relative', zIndex: 2, width: '134px', height: '134px', borderRadius: '50%',
+                            background: 'radial-gradient(circle, rgba(13, 10, 22, 0.28) 0%, rgba(13, 10, 22, 0.05) 75%, transparent 100%)',
                             display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center',
-                            textAlign: 'center', padding: '10px'
+                            textAlign: 'center', padding: '10px',
+                            textShadow: '0 1px 6px rgba(0, 0, 0, 0.95), 0 0 12px rgba(9, 7, 16, 0.9)'
                         }}>
-                            <span style={{ fontSize: '9px', textTransform: 'uppercase', letterSpacing: '1.2px', color: '#e2c275', marginBottom: '4px' }}>
+                            <span style={{ fontSize: '9px', textTransform: 'uppercase', letterSpacing: '1.2px', color: '#e2c275', marginBottom: '4px', fontWeight: 700 }}>
                                 {modeName}
                             </span>
                             <span style={{ fontSize: '10.5px', color: '#f3e8ff', fontStyle: 'italic', lineHeight: 1.3 }}>

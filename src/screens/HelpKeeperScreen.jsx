@@ -64,7 +64,7 @@ const accentGlassStyle = {
   boxShadow: '0 20px 40px -8px rgba(226, 194, 117, 0.22), inset 0 1px 2px rgba(255, 255, 255, 0.55)',
 };
 
-export default function HelpKeeperScreen() {
+export default function HelpKeeperScreen({ onOpenClassic }) {
   const navigate = useNavigate();
 
   return (
@@ -100,7 +100,10 @@ export default function HelpKeeperScreen() {
         style={accentGlassStyle}
         whileHover={{ scale: 1.01 }}
         whileTap={{ scale: 0.98 }}
-        onClick={() => navigate('/my-day')}
+        onClick={() => {
+          if (onOpenClassic) onOpenClassic();
+          else navigate('/my-day');
+        }}
       >
         📖 Раскрыть Книгу Теней
       </motion.button>
