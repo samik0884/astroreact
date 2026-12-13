@@ -13,9 +13,11 @@ import './index.css';
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', () => {
       telegramScript.onload();
+      window.tgReady = true; // Сообщаем хуку, что SDK загружен
     });
   } else {
     telegramScript.onload();
+    window.tgReady = true;
   }
   
   document.head.appendChild(telegramScript);

@@ -25,5 +25,7 @@ export default function useTelegramWebApp() {
 
   const tg = telegram;
   
-  return tg;
+  // Возвращаем безопасную функцию-заглушку вместо false
+  // Даже если вызовут как функцию или как объект — ошибки не будет
+  return typeof tg === 'boolean' ? () => {} : tg;
 }

@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import './SignScreen.css';
 
 function SignScreen() {
@@ -76,6 +77,11 @@ function SignScreen() {
 
   return (
     <div className="sign-screen">
+      {/* ← Кнопка Назад на главный экран */}
+      <Link to="/" className="back-button">
+        ← Помощь Хранителя Книги
+      </Link>
+      
       <h2>✨ Получить знак</h2>
       
       {/* Таро */}
