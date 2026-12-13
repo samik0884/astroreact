@@ -1,8 +1,10 @@
-import { useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { Routes, Route, useLocation } from 'react-router-dom';
+import { AnimatePresence } from 'framer-motion';
 import './App.css';
 import useTelegramWebApp from './hooks/useTelegramWebApp';
 import MagicBackdrop from './components/MagicBackdrop';
+import CoverScreen from './components/CoverScreen';
 
 import HelpKeeperScreen from './screens/HelpKeeperScreen';
 import MyDayScreen from './screens/MyDayScreen';
@@ -16,6 +18,7 @@ import BottomNav from './components/shared/BottomNav';
 function App() {
   const telegram = useTelegramWebApp();
   const location = useLocation();
+  const [showCover, setShowCover] = useState(true);
 
   useEffect(() => {
     const tg = window.Telegram?.WebApp;
@@ -43,6 +46,10 @@ function App() {
           </a>
         </div>
       )}
+
+      <AnimatePresence>
+        {showCover && <CoverScreen onOpen={() => setShowCover(false)} />}
+      </AnimatePresence>
 
       <div className="app-content" style={{ position: 'relative', zIndex: 1 }}>
         <Routes>
