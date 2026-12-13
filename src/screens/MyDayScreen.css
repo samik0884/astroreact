@@ -1,0 +1,78 @@
+.my-day-screen {
+  padding: 24px;
+  min-height: calc(100vh - 80px);
+}
+
+.day-section {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 24px;
+  padding: 24px;
+  margin-bottom: 24px;
+  backdrop-filter: blur(10px);
+}
+
+.day-section h3 {
+  font-size: 1.25rem;
+  color: #b9aaff;
+  margin-bottom: 16px;
+}
+
+.horoscope-text,
+.lunar-day-text {
+  line-height: 1.8;
+  opacity: 0.9;
+}
+
+/* --- Биоритмы --- */
+.bio-physical,
+.bio-emotional,
+.bio-intellectual {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 16px;
+  padding: 16px;
+  margin-bottom: 12px;
+}
+
+.bio-physical h4,
+.bio-emotional h4,
+.bio-intellectual h4 {
+  font-size: 0.875rem;
+  color: #b9aaff;
+  margin-bottom: 8px;
+}
+
+.bio-physical .value,
+.bio-emotional .value,
+.bio-intellectual .value {
+  font-size: 1.25rem;
+  font-weight: bold;
+  color: white;
+}
+
+/* --- Анимации --- */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.day-section {
+  animation: fadeInUp 0.5s ease forwards;
+}
+
+.day-section:nth-child(1) {
+  animation-delay: 0.1s;
+}
+
+.day-section:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.day-section:nth-child(3) {
+  animation-delay: 0.3s;
+}

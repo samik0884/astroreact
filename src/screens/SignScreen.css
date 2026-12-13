@@ -1,0 +1,87 @@
+.sign-screen {
+  padding: 24px;
+  min-height: calc(100vh - 80px);
+}
+
+.sign-section {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 24px;
+  padding: 24px;
+  margin-bottom: 24px;
+  backdrop-filter: blur(10px);
+}
+
+.sign-section h3 {
+  font-size: 1.25rem;
+  color: #b9aaff;
+  margin-bottom: 16px;
+}
+
+.tarot-meaning,
+.rune-meaning {
+  line-height: 1.8;
+  opacity: 0.9;
+}
+
+/* --- Ицзин линии --- */
+.iching-lines {
+  display: flex;
+  gap: 24px;
+  justify-content: center;
+}
+
+.iching-line.yang {
+  background: rgba(185, 170, 255, 0.2);
+  border-radius: 16px;
+  padding: 16px;
+  min-width: 140px;
+}
+
+.iching-line.yin {
+  background: rgba(136, 95, 255, 0.2);
+  border-radius: 16px;
+  padding: 16px;
+  min-width: 140px;
+}
+
+.iching-line.yang .number {
+  color: #b9aaff;
+  font-weight: bold;
+}
+
+.iching-line.yin .number {
+  color: #8c7ae6;
+  font-weight: bold;
+}
+
+/* --- Анимации --- */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.sign-section {
+  animation: fadeInUp 0.5s ease forwards;
+}
+
+.sign-section:nth-child(1) {
+  animation-delay: 0.1s;
+}
+
+.sign-section:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.sign-section:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+.sign-section:nth-child(4) {
+  animation-delay: 0.4s;
+}

@@ -1,0 +1,131 @@
+.natal-screen {
+  padding: 20px;
+  min-height: calc(100vh - 64px);
+}
+
+.natal-screen h2 {
+  font-size: 1.75rem;
+  color: #b9aaff;
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+/* --- Форма ввода --- */
+.natal-form {
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 24px;
+  padding: 30px 20px;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.natal-form label {
+  display: block;
+  font-size: 1rem;
+  color: #333;
+  margin-bottom: 8px;
+  font-weight: 500;
+}
+
+.natal-input {
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: 16px;
+  border: 2px solid #e9d5ff;
+  background: white;
+  font-size: 1.1rem;
+  margin-bottom: 20px;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.natal-input:focus {
+  border-color: #b9aaff;
+}
+
+.gender-selector {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 30px;
+}
+
+.gender-btn {
+  flex: 1;
+  padding: 14px;
+  border-radius: 16px;
+  border: 2px solid #e9d5ff;
+  background: white;
+  color: #333;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.gender-btn.active {
+  border-color: #b9aaff;
+  background: rgba(185, 170, 255, 0.2);
+}
+
+.natal-submit {
+  width: 100%;
+  padding: 16px;
+  border-radius: 16px;
+  border: none;
+  background: linear-gradient(135deg, #b9aaff, #8c7ae6);
+  color: white;
+  font-size: 1.2rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.natal-submit:hover {
+  transform: scale(1.02);
+  box-shadow: 0 8px 24px rgba(136, 95, 255, 0.4);
+}
+
+/* --- Результат --- */
+.natal-result {
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 24px;
+  padding: 30px 20px;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.natal-result h3 {
+  font-size: 1.5rem;
+  color: #b9aaff;
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.natal-info {
+  background: white;
+  border-radius: 16px;
+  padding: 20px;
+  margin-top: 20px;
+  box-shadow: 0 4px 12px rgba(136, 95, 255, 0.1);
+}
+
+.natal-info p {
+  margin: 8px 0;
+  font-size: 1rem;
+  color: #333;
+}
+
+.natal-reset {
+  width: 100%;
+  padding: 14px;
+  border-radius: 16px;
+  border: none;
+  background: rgba(255, 255, 255, 0.8);
+  color: #333;
+  font-size: 1rem;
+  margin-top: 24px;
+  cursor: pointer;
+}
+
+.natal-reset:hover {
+  background: rgba(255, 255, 255, 0.9);
+}

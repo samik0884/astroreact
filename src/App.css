@@ -1,0 +1,80 @@
+/* --- Основные стили --- */
+.app {
+  min-height: calc(100vh - 64px);
+  background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* --- Telegram WebApp header --- */
+.tg-header {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  padding: 8px 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tg-header h1 {
+  font-size: 1.2rem;
+  color: #b9aaff;
+  margin: 0;
+}
+
+.tg-subtitle {
+  font-size: 0.75rem;
+  opacity: 0.6;
+}
+
+/* --- App content --- */
+.app-content {
+  min-height: calc(100vh - 80px);
+  padding-top: 20px;
+  padding-bottom: 80px; /* Отступ под навигацию */
+}
+
+/* --- Анимации --- */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+/* --- Кнопки --- */
+button {
+  font-family: inherit;
+}
+
+/* --- Скроллбар --- */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(189, 170, 255, 0.6);
+  border-radius: 3px;
+}
+
+/* --- Адаптивность для мобильных --- */
+@media (max-width: 480px) {
+  .natal-screen h2 {
+    font-size: 1.5rem;
+  }
+  
+  .gender-selector {
+    gap: 6px;
+  }
+  
+  .gender-btn {
+    padding: 10px;
+    font-size: 0.8rem;
+  }
+}
