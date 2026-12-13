@@ -3,6 +3,8 @@ import { getCircleList, saveCircleList, syncCircleFromTelegramCloud } from '../u
 import { useState, useEffect } from 'react';
 import { API_BASE } from '../config/api';
 import { initAdsgramScript, showRewardedAd } from '../utils/adsgram';
+import { isMagicFxEnabled, setMagicFxEnabled } from '../components/MagicEffectsLayer';
+
 
 
 function getUserId() {
@@ -22,6 +24,8 @@ export default function ProfileScreen({ onBack }) {
   const [adFreeDays, setAdFreeDays] = useState(0);
   const [toast, setToast] = useState('');
   const [saving, setSaving] = useState(false);
+  const [fxOn, setFxOn] = useState(isMagicFxEnabled);
+
 
   const savedLocal = JSON.parse(localStorage.getItem('user_birth_data') || '{}');
   const [profile, setProfile] = useState({
@@ -268,9 +272,8 @@ export default function ProfileScreen({ onBack }) {
     <div style={{ padding: '16px', color: '#fff', paddingBottom: '96px' }}>
       {toast && <div style={{ position: 'fixed', bottom: '84px', left: '50%', transform: 'translateX(-50%)', zIndex: 99, background: '#161224', border: '1px solid #facc15', color: '#fef08a', padding: '9px 16px', borderRadius: '12px', fontSize: '13px' }}>{toast}</div>}
 
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '14px' }}>
+      <div style={{ textAlign: 'center', marginBottom: '14px' }}>
         <span style={{ fontSize: '19px', fontWeight: 700, color: '#facc15' }}>👤 Профиль Хранителя</span>
-        <span style={{ ...glass, padding: '6px 12px', borderRadius: '99px', fontSize: '13px', color: '#fef08a' }}>💎 {crystals} {adFreeDays > 0 ? `• 🛡️ ${adFreeDays}д` : ''}</span>
       </div>
 
       {tab !== 'grid' && <button onClick={() => setTab('grid')} style={{ ...glass, width: '100%', marginBottom: '12px', color: '#facc15', fontWeight: 600, cursor: 'pointer' }}>← Все разделы Профиля</button>}
@@ -295,6 +298,23 @@ export default function ProfileScreen({ onBack }) {
             </span>
             <strong style={{ color: '#ffe066', fontSize: '13px' }}>Смотреть →</strong>
           </button>
+          <section
+            onClick={() => {
+              const next = !fxOn;
+              setFxOn(next);
+              setMagicFxEnabled(next);
+              notify(next ? '✨ Магия частиц и падающих звёзд включена' : '🌙 Режим спокойного экрана включён');
+            }}
+            style={{ ...glass, marginBottom: '12px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', cursor: 'pointer' }}
+          >
+            <section>
+              <strong style={{ fontSize: '13.5px', color: '#fef08a', display: 'block' }}>✨ Магия частиц и звёзд</strong>
+              <span style={{ fontSize: '11px', color: '#94a3b8' }}>Дымка, искры тапов и падающие звёзды</span>
+            </section>
+            <span style={{ padding: '5px 12px', borderRadius: '99px', fontSize: '12px', fontWeight: 700, border: fxOn ? '1px solid #34d399' : '1px solid #64748b', color: fxOn ? '#34d399' : '#94a3b8', background: 'rgba(0,0,0,0.35)' }}>
+              {fxOn ? 'ВКЛ' : 'ВЫКЛ'}
+            </span>
+          </section>
 
 
           <section style={glass}>

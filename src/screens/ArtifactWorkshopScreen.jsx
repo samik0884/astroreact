@@ -3,6 +3,8 @@ import { motion } from 'framer-motion';
 import { API_BASE } from '../config/api';
 import PersonPresetSelector from '../components/shared/PersonPresetSelector';
 import { render3DTalismanCanvas, PLANETS_BY_DAY } from '../utils/sigilRenderer';
+import { useNavigate, useSearchParams } from 'react-router-dom';
+
 
 const METALS = [
   { id: 'gold', color: 'linear-gradient(135deg,#ffe066,#b45309)' },
@@ -54,7 +56,17 @@ const WORKSHOP_TILES = [
 ];
 
 export default function ArtifactWorkshopScreen({ onBack }) {
-  const [activeTab, setActiveTab] = useState(null);
+  const navigate = useNavigate();
+  const [searchParams, setSearchParams] = useSearchParams();
+  const initialTab = searchParams.get('tab');
+
+  const [activeTab, setActiveTab] = useState(initialTab || null);
+  useEffect(() => {
+    setActiveTab(searchParams.get('tab') || null);
+    setResult(null);
+    setSendStatus('');
+  }, [searchParams]);
+
   const [loading, setLoading] = useState(false);
   const [sendStatus, setSendStatus] = useState('');
   const [result, setResult] = useState(null);
@@ -219,7 +231,12 @@ export default function ArtifactWorkshopScreen({ onBack }) {
         </section>
       ) : (
         <section>
-          <button onClick={() => setActiveTab(null)} style={{ ...crystalGlass, width: '100%', padding: '11px', marginBottom: '12px', color: '#ffe066', fontWeight: 700, fontSize: '13.5px', cursor: 'pointer' }}>
+          <button 
+            onClick={() => {
+              if (initialTab) navigate('/sign');
+              else { setActiveTab(null); setSearchParams({}); }
+            }}
+            style={{ ...crystalGlass, width: '100%', padding: '11px', marginBottom: '12px', color: '#ffe066', fontWeight: 700, fontSize: '13.5px', cursor: 'pointer' }}>
             ← Все инструменты раздела
           </button>
 

@@ -5,7 +5,9 @@ import './App.css';
 import { API_BASE } from './config/api';
 import useTelegramWebApp from './hooks/useTelegramWebApp';
 import MagicBackdrop from './components/MagicBackdrop';
+import MagicEffectsLayer from './components/MagicEffectsLayer';
 import CoverScreen from './components/CoverScreen';
+
 
 import HelpKeeperScreen from './screens/HelpKeeperScreen';
 import ClassicDashboardScreen from './screens/ClassicDashboardScreen';
@@ -73,7 +75,9 @@ function App() {
   }, [classicMode, location.pathname]);
 
   const isKeeperRoute = location.pathname === '/' || location.pathname === '/help-keeper';
-  const activeClassic = !isKeeperRoute && (classicMode || location.pathname === '/classic');
+  const activeClassic = !isKeeperRoute && (classicMode || ['/classic', '/my-day', '/destiny', '/sign', '/profile'].includes(location.pathname) || Boolean(location.search));
+
+
 
   const toggleMode = (toClassic) => {
     setClassicMode(toClassic);
@@ -103,6 +107,8 @@ function App() {
   return (
     <section className="app" style={{ position: 'relative', minHeight: '100vh' }}>
       <MagicBackdrop />
+      <MagicEffectsLayer />
+
 
       {false && !isInsideTg && (
         <section className="tg-bridge-banner" style={{ position: 'fixed', top: 0, left: 0, right: 0, zIndex: 50 }}>
@@ -142,12 +148,12 @@ function App() {
           <Route path="/" element={<HelpKeeperScreen onOpenClassic={() => toggleMode(true)} />} />
           <Route path="/help-keeper" element={<HelpKeeperScreen onOpenClassic={() => toggleMode(true)} />} />
           <Route path="/classic" element={<ClassicDashboardScreen />} />
-          <Route path="/my-day" element={<MyDayScreen />} />
-          <Route path="/destiny" element={<DestinyScreen />} />
+          <Route path="/my-day" element={<MyDayScreen isClassic={activeClassic} />} />
           <Route path="/relationships" element={<RelationshipsScreen onBack={() => navigate('/')} />} />
-          <Route path="/sign" element={<SignScreen onBack={() => navigate('/')} />} />
           <Route path="/artifact-workshop" element={<ArtifactWorkshopScreen onBack={() => navigate('/')} />} />
           <Route path="/profile" element={<ProfileScreen onBack={() => navigate('/')} />} />
+          <Route path="/destiny" element={<DestinyScreen isClassic={activeClassic} />} />
+          <Route path="/sign" element={<SignScreen isClassic={activeClassic} />} />          
         </Routes>
 
         {activeClassic && <BottomNav />}

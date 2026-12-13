@@ -44,3 +44,17 @@ html, body, #root {
   font-weight: 600;
   cursor: pointer;
 }
+@keyframes crystalFloat {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-3px) rotate(2deg); }
+}
+
+.app button span:first-child,
+.app strong > span {
+  display: inline-block;
+  animation: crystalFloat 3.6s ease-in-out infinite;
+}
+
+body.no-magic-fx * {
+  animation: none !important;
+}
