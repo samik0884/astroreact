@@ -1,7 +1,9 @@
-import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { API_BASE } from '../config/api';
+import { useState, useEffect, useRef } from 'react';
+import { render3DTalismanCanvas, PLANETS_BY_DAY } from '../utils/sigilRenderer';
+
 
 const GOOD_BEAUTY_DAYS = new Set([5, 6, 8, 11, 13, 14, 19, 21, 22, 23, 27, 28]);
 const BAD_BEAUTY_DAYS = new Set([9, 12, 15, 18, 20, 26, 29]);
@@ -61,6 +63,21 @@ export default function ClassicDashboardScreen() {
   const [mercuryStatus, setMercuryStatus] = useState({ label: 'Директный →', color: '#34d399' });
   const [countdown, setCountdown] = useState(getTimeLeftToMidnight);
   const [adFree, setAdFree] = useState(false);
+  const miniSigilRef = useRef(null);
+
+  useEffect(() => {
+    if (!miniSigilRef.current) return;
+    render3DTalismanCanvas(miniSigilRef.current, {
+      mode: 'express',
+      metal: 'gold',
+      finish: 'neon',
+      name: userName,
+      goal: 'luck',
+      style: 'sigil',
+      dayInfo: PLANETS_BY_DAY[new Date().getDay()],
+    });
+  }, [userName]);
+
 
   useEffect(() => {
     const t = setInterval(() => setCountdown(getTimeLeftToMidnight()), 1000);
@@ -216,13 +233,19 @@ export default function ClassicDashboardScreen() {
 
         <motion.section whileTap={{ scale: 0.96 }} onClick={() => navigate('/artifact-workshop')} style={{ ...goldCrystal, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'space-between', cursor: 'pointer' }}>
           <strong style={{ fontSize: '14px', color: '#fef08a', textAlign: 'center' }}>🧿 Талисман Дня</strong>
-          <section style={{ width: '92px', height: '140px', borderRadius: '14px', border: '1px solid rgba(255,235,150,0.55)', background: 'radial-gradient(circle, rgba(168,85,247,0.38), rgba(9,7,16,0.85))', boxShadow: '0 8px 20px rgba(0,0,0,0.6), inset 0 1px 1px rgba(255,255,255,0.4)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '36px' }}>
-            ✡️
-          </section>
+          <canvas
+            ref={miniSigilRef}
+            style={{
+              width: '86px',
+              height: '152px',
+              borderRadius: '12px',
+              border: '1px solid rgba(255, 235, 150, 0.65)',
+              boxShadow: '0 8px 20px rgba(0, 0, 0, 0.65)',
+            }}
+          />
           <strong style={{ fontSize: '12px', color: '#ffe066' }}>Создать обои →</strong>
         </motion.section>
-      </section>
-
+       </section>
       <motion.section initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.08 }} style={{ ...crystalGlass, marginBottom: '12px' }}>
         <strong style={{ fontSize: '14px', color: '#ffe066', display: 'block', marginBottom: '10px' }}>
           📊 Кривые Биологической Активности
