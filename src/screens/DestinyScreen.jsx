@@ -86,6 +86,8 @@ export default function DestinyScreen({ isClassic = false }) {
   const [matrixHtml, setMatrixHtml] = useState('');
   const [solarData, setSolarData] = useState(null);
   const [transitEvents, setTransitEvents] = useState([]);
+  const todayIso = new Date().toISOString().split('T')[0];
+  const [transitDate, setTransitDate] = useState(todayIso);
   const [transitGraph, setTransitGraph] = useState(null);
   const [baziPkg, setBaziPkg] = useState('base');
   const [baziHtml, setBaziHtml] = useState('');
@@ -100,9 +102,9 @@ export default function DestinyScreen({ isClassic = false }) {
       window.renderNatalChart(natalGraph);
     }
     if (activeTab === 'transit' && transitGraph && window.renderTransitChart) {
-      window.renderTransitChart(transitGraph, new Date().toISOString().split('T')[0]);
+      window.renderTransitChart(transitGraph, transitDate);
     }
-  }, [step, activeTab, openChapter, natalGraph, transitGraph]);
+  }, [step, activeTab, openChapter, natalGraph, transitGraph, transitDate]);
 
   const getUserId = () => window.Telegram?.WebApp?.initDataUnsafe?.user?.id || Number(localStorage.getItem('grimoire_guest_id') || 0);
 
@@ -165,8 +167,17 @@ export default function DestinyScreen({ isClassic = false }) {
         });
         const data = await res.json();
         setSolarData(data?.chapters || null);
+      
       } else if (activeTab === 'transit') {
-        const todayStr = new Date().toISOString().split('T')[0];
+        const res = await fetch(`${API_BASE}/api/v1/transit`, {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ natal_date: formData.date, natal_time: formData.time, transit_date: transitDate, gender: formData.gender, lat, lon }),
+        });
+        const data = await res.json();
+        setTransitEvents(data?.top_events || []);
+        setTransitGraph(data?.graph_data || null);
+      } else if (activeTab === 'bazi') {
+
         const res = await fetch(`${API_BASE}/api/v1/transit`, {
           method: 'POST', headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ natal_date: formData.date, natal_time: formData.time, transit_date: todayStr, gender: formData.gender, lat, lon }),
@@ -352,6 +363,18 @@ export default function DestinyScreen({ isClassic = false }) {
                   </section>
                 </>
               )}
+              {activeTab === 'transit' && (
+                <section style={{ marginBottom: '10px' }}>
+                  <span style={{ display: 'block', fontSize: '11.5px', color: '#cbd5e1', marginBottom: '4px' }}>Дата транзитного прогноза:</span>
+                  <section style={{ display: 'grid', gridTemplateColumns: '1fr auto', gap: '8px' }}>
+                    <input type="date" value={transitDate} onChange={(e) => setTransitDate(e.target.value)} style={inputStyle} />
+                    <button type="button" onClick={() => setTransitDate(todayIso)} style={{ ...inputStyle, width: 'auto', padding: '0 14px', borderColor: '#ffe066', color: '#ffe066', fontWeight: 600, cursor: 'pointer' }}>
+                      На сегодня
+                    </button>
+                  </section>
+                </section>
+              )}
+
               <button onClick={() => runCalculation()} disabled={loading} style={goldBtn}>
                 {loading ? '✨ Считываю сферы...' : '✧ Рассчитать Карту ✧'}
               </button>
@@ -359,7 +382,10 @@ export default function DestinyScreen({ isClassic = false }) {
           ) : (
             <section>
               <section style={{ ...glassCard, display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px', padding: '10px 14px' }}>
-                <span style={{ fontSize: '12.5px', color: '#fef08a' }}>{formData.date} {formData.city ? `• ${formData.city}` : ''}</span>
+                <span style={{ fontSize: '12.5px', color: '#fef08a' }}>
+  {activeTab === 'transit' ? `⚡ Транзит на ${transitDate}` : formData.date} {formData.city ? `• ${formData.city}` : ''}
+</span>
+
                 <button onClick={() => setStep('form')} style={{ background: 'none', border: '1px solid #ffe066', borderRadius: '8px', color: '#ffe066', padding: '4px 10px', fontSize: '12px', cursor: 'pointer' }}>✎ Изменить</button>
               </section>
 

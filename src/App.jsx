@@ -8,7 +8,6 @@ import MagicBackdrop from './components/MagicBackdrop';
 import MagicEffectsLayer from './components/MagicEffectsLayer';
 import CoverScreen from './components/CoverScreen';
 
-
 import HelpKeeperScreen from './screens/HelpKeeperScreen';
 import ClassicDashboardScreen from './screens/ClassicDashboardScreen';
 import MyDayScreen from './screens/MyDayScreen';
@@ -18,13 +17,17 @@ import SignScreen from './screens/SignScreen';
 import ArtifactWorkshopScreen from './screens/ArtifactWorkshopScreen';
 import ProfileScreen from './screens/ProfileScreen';
 import BottomNav from './components/shared/BottomNav';
+import KeeperToolsScreen from './screens/KeeperToolsScreen';
+
+
+const CLASSIC_PATHS = ['/classic', '/my-day', '/destiny', '/sign', '/profile', '/relationships', '/artifact-workshop'];
 
 function App() {
   useTelegramWebApp();
   const navigate = useNavigate();
   const location = useLocation();
   const [showCover, setShowCover] = useState(true);
-  const [classicMode, setClassicMode] = useState(false);
+  const [classicMode, setClassicMode] = useState(() => sessionStorage.getItem('app_mode') === 'classic');
   const [adFree, setAdFree] = useState(false);
   const [crystals, setCrystals] = useState(0);
   const [lunarDay, setLunarDay] = useState('4');
@@ -74,23 +77,14 @@ function App() {
     syncHeaderStatus();
   }, [classicMode, location.pathname]);
 
-  const isKeeperRoute = location.pathname === '/' || location.pathname === '/help-keeper';
-  const activeClassic = !isKeeperRoute && (classicMode || ['/classic', '/my-day', '/destiny', '/sign', '/profile'].includes(location.pathname) || Boolean(location.search));
-
-
+  const isKeeperRoute = location.pathname === '/' || location.pathname.startsWith('/help-keeper') || location.pathname.startsWith('/keeper-');
+  const activeClassic = !isKeeperRoute && (classicMode || CLASSIC_PATHS.includes(location.pathname));
 
   const toggleMode = (toClassic) => {
     setClassicMode(toClassic);
+    sessionStorage.setItem('app_mode', toClassic ? 'classic' : 'keeper');
     navigate(toClassic ? '/classic' : '/');
   };
-
-  const tg = window.Telegram?.WebApp;
-  const isInsideTg = Boolean(
-    tg?.initData ||
-    tg?.initDataUnsafe?.user ||
-    window.location.hash.includes('tgWebAppData') ||
-    (tg?.platform && tg.platform !== 'unknown')
-  );
   const topPill = {
     background: 'rgba(18, 22, 38, 0.78)',
     backdropFilter: 'blur(6px)',
@@ -109,39 +103,31 @@ function App() {
       <MagicBackdrop />
       <MagicEffectsLayer />
 
-
-      {false && !isInsideTg && (
-        <section className="tg-bridge-banner" style={{ position: 'fixed', top: 0, left: 0, right: 0, zIndex: 50 }}>
-          <a href="https://t.me" target="_blank" rel="noopener noreferrer">
-            📱 Открыть в Telegram — получить доступ ко всем функциям
-          </a>
-        </section>
-      )}
-
       <AnimatePresence>
         {showCover && <CoverScreen onOpen={() => setShowCover(false)} />}
       </AnimatePresence>
 
-      {activeClassic && (
-        <section style={{
-          position: 'sticky',
-          top: 0,
-          zIndex: 45,
-          display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-          padding: '10px 12px', gap: '6px',
-          background: 'rgba(9, 7, 16, 0.88)', backdropFilter: 'blur(8px)',
-          borderBottom: '1px solid rgba(226, 194, 117, 0.25)'
-        }}>
-          <button onClick={() => navigate('/my-day')} style={{ ...topPill, cursor: 'pointer' }}>🌒 {lunarDay} л.д.</button>
-          <button onClick={() => navigate('/profile')} style={{ ...topPill, cursor: 'pointer' }}>💎 {crystals}</button>
-          <button onClick={() => navigate('/profile')} style={{ ...topPill, cursor: 'pointer' }}>
-            {adFree ? '✨ Без рекл.' : '📢 Реклама'}
-          </button>
-          <button onClick={() => toggleMode(false)} style={{ ...topPill, borderColor: '#a78bfa', color: '#e9d5ff', cursor: 'pointer' }}>
-            🔮 Хранитель
-          </button>
-        </section>
-      )}
+      <section style={{
+        position: 'sticky',
+        top: 0,
+        zIndex: 45,
+        display: 'flex', alignItems: 'center', justifyContent: 'space-between',
+        padding: '10px 12px', gap: '6px',
+        background: 'rgba(9, 7, 16, 0.88)', backdropFilter: 'blur(8px)',
+        borderBottom: '1px solid rgba(226, 194, 117, 0.25)'
+      }}>
+        <button onClick={() => navigate(activeClassic ? '/my-day' : '/keeper-day')} style={{ ...topPill, cursor: 'pointer' }}>🌒 {lunarDay} л.д.</button>
+        <button onClick={() => navigate('/profile')} style={{ ...topPill, cursor: 'pointer' }}>💎 {crystals}</button>
+        <button onClick={() => navigate('/profile')} style={{ ...topPill, cursor: 'pointer' }}>
+          {adFree ? '✨ Без рекл.' : '📢 Реклама'}
+        </button>
+        <button
+          onClick={() => toggleMode(!activeClassic)}
+          style={{ ...topPill, borderColor: '#a78bfa', color: '#e9d5ff', cursor: 'pointer' }}
+        >
+          {activeClassic ? '🔮 Хранитель' : '📖 Книга'}
+        </button>
+      </section>
 
       <section className="app-content" style={{ position: 'relative', zIndex: 1 }}>
         <Routes>
@@ -149,11 +135,17 @@ function App() {
           <Route path="/help-keeper" element={<HelpKeeperScreen onOpenClassic={() => toggleMode(true)} />} />
           <Route path="/classic" element={<ClassicDashboardScreen />} />
           <Route path="/my-day" element={<MyDayScreen isClassic={activeClassic} />} />
-          <Route path="/relationships" element={<RelationshipsScreen onBack={() => navigate('/')} />} />
-          <Route path="/artifact-workshop" element={<ArtifactWorkshopScreen onBack={() => navigate('/')} />} />
-          <Route path="/profile" element={<ProfileScreen onBack={() => navigate('/')} />} />
           <Route path="/destiny" element={<DestinyScreen isClassic={activeClassic} />} />
-          <Route path="/sign" element={<SignScreen isClassic={activeClassic} />} />          
+          <Route path="/relationships" element={<RelationshipsScreen onBack={() => navigate(activeClassic ? '/destiny' : '/')} />} />
+          <Route path="/sign" element={<SignScreen isClassic={activeClassic} />} />
+          <Route path="/artifact-workshop" element={<ArtifactWorkshopScreen onBack={() => navigate(activeClassic ? '/sign' : '/')} />} />
+          <Route path="/profile" element={<ProfileScreen onBack={() => navigate(activeClassic ? '/classic' : '/')} />} />
+          <Route path="/keeper-day" element={<KeeperToolsScreen tool="day" onOpenClassic={() => toggleMode(true)} />} />
+	     <Route path="/keeper-destiny" element={<KeeperToolsScreen tool="destiny" onOpenClassic={() => toggleMode(true)} />} />
+	     <Route path="/keeper-love" element={<KeeperToolsScreen tool="love" onOpenClassic={() => toggleMode(true)} />} />
+	     <Route path="/keeper-sign" element={<KeeperToolsScreen tool="sign" onOpenClassic={() => toggleMode(true)} />} />
+	     <Route path="/keeper-talisman" element={<KeeperToolsScreen tool="talisman" onOpenClassic={() => toggleMode(true)} />} />
+
         </Routes>
 
         {activeClassic && <BottomNav />}

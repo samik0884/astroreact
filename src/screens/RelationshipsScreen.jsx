@@ -275,6 +275,25 @@ export default function RelationshipsScreen({ onBack }) {
                 {synastryData && (
                   <section>
                     <section id="synastry-svg-container" style={{ width: '100%', maxWidth: '330px', margin: '0 auto 12px' }} />
+                    <section
+                      style={{
+                      ...crystalGlass,
+                      padding: '10px 12px',
+                      marginBottom: '12px',
+                      display: 'flex',
+                      flexWrap: 'wrap',
+                      justifyContent: 'center',
+                      gap: '10px 16px',
+                      fontSize: '12px',
+                      fontWeight: 600,
+                    }}
+                  >
+                    <span style={{ color: '#ffe066' }}>☉ Ядро А ♂️</span>
+                    <span style={{ color: '#d8b4fe' }}>🔮 Орбита Б ♀️</span>
+                    <span style={{ color: '#ffe066' }}>— Гармония</span>
+                    <span style={{ color: '#f87171' }}>- - Вызов</span>
+                  </section>
+
                     {Array.isArray(synastryData.top_events) && synastryData.top_events.map((ev, i) => {
                       const isOpen = openAspectIdx === i;
                       return (

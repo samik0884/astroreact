@@ -148,6 +148,27 @@ export default function ProfileScreen({ onBack }) {
     }
   };
 
+  const handleDeleteProfile = async () => {
+    const ok = window.confirm('Вы уверены, что хотите навсегда удалить ваши личные данные (дату, время, город рождения и Круг Близких) с сервера и с этого устройства?');
+    if (!ok) return;
+    setSaving(true);
+    try {
+      await fetch(`${API_BASE}/api/v1/user/delete-profile`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ user_id: getUserId() }),
+      });
+    } catch (e) {}
+    localStorage.removeItem('user_birth_data');
+    localStorage.removeItem('destinyForm');
+    saveCircleList([]);
+    setCircle([]);
+    setProfile({ name: '', gender: 'woman', date: '', time: '12:00', city: '', notify_time: '09:00' });
+    setSaving(false);
+    notify('🗑️ Ваши личные данные полностью удалены');
+  };
+
+
   const handleCheckin = async () => {
     await showRewardedAd({
       userId: getUserId(),
@@ -343,6 +364,26 @@ export default function ProfileScreen({ onBack }) {
           />
           <select value={profile.gender} onChange={(e) => setProfile({ ...profile, gender: e.target.value })} style={field}><option value="woman" style={{ color: '#000' }}>Женщина ♀️</option><option value="man" style={{ color: '#000' }}>Мужчина ♂️</option></select>
           <button onClick={handleSaveProfile} disabled={saving} style={goldBtn}>{saving ? '⏳ Сохраняем...' : '💾 Запечатать Свиток Данных'}</button>
+          <button
+            type="button"
+            onClick={handleDeleteProfile}
+            disabled={saving}
+            style={{
+              width: '100%',
+              padding: '10px',
+              marginTop: '4px',
+              borderRadius: '12px',
+              border: '1px solid rgba(248, 113, 113, 0.45)',
+              background: 'rgba(248, 113, 113, 0.12)',
+              color: '#fca5a5',
+              fontWeight: 600,
+              fontSize: '13px',
+              cursor: 'pointer',
+            }}
+          >
+            🗑️ Удалить мои данные с сервера
+          </button>
+
         </section>
       )}
 
